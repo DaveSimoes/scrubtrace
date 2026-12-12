@@ -1,36 +1,35 @@
-import type { StepKind, TraceStep } from '../types/trace'
+import { useEffect, useRef } from 'react'
+import type { TraceStep } from '../types/trace'
 import { formatDuration } from '../lib/format'
-
-const KIND_STYLES: Record<StepKind, { label: string; classes: string }> = {
-  user: { label: 'User', classes: 'border-sky-500/40 bg-sky-500/10 text-sky-300' },
-  assistant: {
-    label: 'Model',
-    classes: 'border-violet-500/40 bg-violet-500/10 text-violet-300',
-  },
-  tool_call: {
-    label: 'Tool call',
-    classes: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
-  },
-  tool_result: {
-    label: 'Tool result',
-    classes: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-  },
-  error: { label: 'Error', classes: 'border-red-500/40 bg-red-500/10 text-red-300' },
-}
+import { KIND_STYLES } from '../lib/kinds'
 
 interface Props {
   steps: TraceStep[]
+  currentIndex: number
 }
 
-export function StepList({ steps }: Props) {
+export function StepList({ steps, currentIndex }: Props) {
+  const activeRef = useRef<HTMLLIElement | null>(null)
+
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [currentIndex])
+
   return (
     <ol className="space-y-3">
       {steps.map((step, index) => {
         const style = KIND_STYLES[step.kind]
+        const isActive = index === currentIndex
+        const isFuture = index > currentIndex
+
         return (
           <li
             key={step.id}
-            className={`rounded-lg border p-4 ${style.classes}`}
+            ref={isActive ? activeRef : null}
+            aria-current={isActive ? 'step' : undefined}
+            className={`rounded-lg border p-4 transition-opacity duration-300 motion-reduce:transition-none ${style.classes} ${
+              isFuture ? 'opacity-30' : 'opacity-100'
+            } ${isActive ? 'ring-2 ring-violet-400' : ''}`}
           >
             <div className="flex items-center justify-between gap-3 text-xs">
               <span className="font-semibold uppercase tracking-wide">

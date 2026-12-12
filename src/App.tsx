@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { SummaryBar } from './components/SummaryBar'
-import { StepList } from './components/StepList'
+import { TraceViewer } from './components/TraceViewer'
 import { sampleTrace } from './data/sample-trace'
-import { summarizeTrace } from './lib/trace'
 import type { Trace } from './types/trace'
 
 export default function App() {
@@ -27,14 +25,7 @@ export default function App() {
             Load sample trace
           </button>
         ) : (
-          <>
-            <div>
-              <h2 className="text-lg font-semibold">{trace.title}</h2>
-              <p className="text-sm text-slate-400">{trace.model}</p>
-            </div>
-            <SummaryBar summary={summarizeTrace(trace)} />
-            <StepList steps={trace.steps} />
-          </>
+          <TraceViewer trace={trace} />
         )}
       </div>
     </main>
