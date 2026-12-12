@@ -26,7 +26,7 @@ export function Player({
   const total = Math.max(durationMs, 1)
 
   return (
-    <div className="space-y-2 rounded-lg border border-slate-800 bg-slate-900 p-4">
+   <div className="sticky top-4 z-10 space-y-2 rounded-lg border border-slate-800 bg-slate-900 p-4">
       <div className="relative h-3" aria-hidden="true">
         {steps.map((step) => (
           <span
