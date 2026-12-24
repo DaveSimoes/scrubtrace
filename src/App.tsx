@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { DropZone } from './components/DropZone'
 import { TraceViewer } from './components/TraceViewer'
+import otelSample from './data/otel-flight-search.json'
 import { sampleTrace } from './data/sample-trace'
 import { parseTrace } from './lib/parseTrace'
 import type { Trace } from './types/trace'
@@ -43,13 +44,27 @@ export default function App() {
                 {error}
               </p>
             )}
-            <button
-              type="button"
-              onClick={() => show(sampleTrace)}
-              className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500"
-            >
-              Load sample trace
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => show(sampleTrace)}
+                className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500"
+              >
+                Load sample trace
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  handleText(
+                    JSON.stringify(otelSample),
+                    'OpenTelemetry sample',
+                  )
+                }
+                className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-slate-500"
+              >
+                Load OpenTelemetry sample
+              </button>
+            </div>
           </div>
         ) : (
           <>
