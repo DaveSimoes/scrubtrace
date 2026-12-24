@@ -1,4 +1,5 @@
 import type { StepKind, Trace, TraceStep, Usage } from '../types/trace'
+import { importOtlp, isOtlpTrace } from './importOtlp' // NOVO
 
 const KINDS: StepKind[] = [
   'user',
@@ -111,6 +112,7 @@ export function parseTrace(text: string): ParseResult {
   }
 
   if (!isObj(data)) return fail('The trace must be a JSON object.')
+  if (isOtlpTrace(data)) return importOtlp(data) // NOVO
   if (data.version !== 1) {
     return fail('Unsupported trace version: expected "version": 1.')
   }
