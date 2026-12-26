@@ -35,17 +35,29 @@ export function DropZone({ onFile, onError }: Props) {
         setDragging(false)
         void handleFile(e.dataTransfer.files[0])
       }}
-      className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed p-10 text-center focus-within:ring-2 focus-within:ring-violet-400 ${
+      className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center transition-colors focus-within:ring-2 focus-within:ring-fg/40 ${
         dragging
-          ? 'border-violet-400 bg-violet-500/10'
-          : 'border-slate-700 bg-slate-900 hover:border-slate-500'
+          ? 'border-fg bg-subtle'
+          : 'border-line bg-surface hover:border-muted'
       }`}
     >
-      <span className="text-sm font-semibold text-slate-100">
-        Drop a trace .json file here
-      </span>
-      <span className="text-xs text-slate-400">
-        or click to choose a file. It never leaves your browser.
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-6 text-muted"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 16V4m0 0l-4 4m4-4l4 4" />
+        <path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
+      </svg>
+      <span className="text-sm font-medium">Drop a trace .json file here</span>
+      <span className="text-xs text-muted">
+        or click to browse. Opens scrubtrace and OpenTelemetry (OTLP/JSON)
+        traces. Nothing is uploaded.
       </span>
       <input
         type="file"

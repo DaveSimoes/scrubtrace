@@ -1,10 +1,30 @@
 import { useState } from 'react'
 import { DropZone } from './components/DropZone'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
 import { TraceViewer } from './components/TraceViewer'
 import otelSample from './data/otel-flight-search.json'
 import { sampleTrace } from './data/sample-trace'
 import { parseTrace } from './lib/parseTrace'
 import type { Trace } from './types/trace'
+
+const FEATURES = [
+  {
+    title: 'Private',
+    text: 'Files are parsed in your browser. No upload, no account.',
+  },
+  {
+    title: 'Replay',
+    text: 'Play, pause, change the speed or drag the timeline to any moment.',
+  },
+  {
+    title: 'OpenTelemetry',
+    text: 'Also opens OTLP/JSON traces that follow the GenAI conventions.',
+  },
+]
+
+const buttonClass =
+  'rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium text-fg transition-colors hover:bg-subtle'
 
 export default function App() {
   const [trace, setTrace] = useState<Trace | null>(null)
@@ -24,61 +44,75 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
-        <header>
-          <h1 className="text-3xl font-bold">scrubtrace</h1>
-          <p className="mt-1 text-slate-400">
-            Replay AI agent runs like a video. Drop a trace, scrub the timeline.
-          </p>
-        </header>
-
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12">
         {trace === null ? (
-          <div className="space-y-4">
+          <div className="mx-auto max-w-2xl space-y-8">
+            <div className="space-y-3">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Replay AI agent runs like a video.
+              </h1>
+              <p className="text-muted">
+                Drop a trace file and scrub through every model message, tool
+                call and error. It runs entirely in your browser.
+              </p>
+            </div>
+
             <DropZone onFile={handleText} onError={setError} />
+
             {error !== null && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300"
+                className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300"
               >
                 {error}
               </p>
             )}
-            <div className="flex flex-wrap gap-3">
+
+            <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+              <span>Or try an example:</span>
               <button
                 type="button"
                 onClick={() => show(sampleTrace)}
-                className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500"
+                className={buttonClass}
               >
-                Load sample trace
+                Sample trace
               </button>
               <button
                 type="button"
                 onClick={() =>
-                  handleText(
-                    JSON.stringify(otelSample),
-                    'OpenTelemetry sample',
-                  )
+                  handleText(JSON.stringify(otelSample), 'OpenTelemetry sample')
                 }
-                className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-slate-500"
+                className={buttonClass}
               >
-                Load OpenTelemetry sample
+                OpenTelemetry sample
               </button>
             </div>
+
+            <dl className="grid gap-6 border-t border-line pt-8 sm:grid-cols-3">
+              {FEATURES.map((feature) => (
+                <div key={feature.title}>
+                  <dt className="text-sm font-medium">{feature.title}</dt>
+                  <dd className="mt-1 text-sm text-muted">{feature.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         ) : (
-          <>
+          <div className="mx-auto max-w-3xl space-y-6">
             <button
               type="button"
               onClick={() => setTrace(null)}
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-200 hover:border-slate-500"
+              className={buttonClass}
             >
-              Load another trace
+              ← Load another trace
             </button>
             <TraceViewer key={runId} trace={trace} />
-          </>
+          </div>
         )}
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </div>
   )
 }
