@@ -5,47 +5,51 @@ import { KIND_STYLES } from '../lib/kinds'
 
 interface Props {
   steps: TraceStep[]
-  currentIndex: number
+  currentMs: number
+  selectedId: string | undefined
+  onSelect: (step: TraceStep) => void
 }
 
-export function StepList({ steps, currentIndex }: Props) {
-  const activeRef = useRef<HTMLLIElement | null>(null)
+export function StepList({ steps, currentMs, selectedId, onSelect }: Props) {
+  const selectedRef = useRef<HTMLButtonElement | null>(null)
 
   useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [currentIndex])
+    selectedRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [selectedId])
 
   return (
-    <ol className="space-y-3">
+    <ol className="max-h-[32rem] min-w-0 overflow-y-auto rounded-xl border border-line bg-surface">
       {steps.map((step, index) => {
         const style = KIND_STYLES[step.kind]
-        const isActive = index === currentIndex
-        const isFuture = index > currentIndex
+        const isSelected = step.id === selectedId
+        const isFuture = step.startMs > currentMs
 
         return (
-          <li
-            key={step.id}
-            ref={isActive ? activeRef : null}
-            aria-current={isActive ? 'step' : undefined}
-            className={`rounded-lg border p-4 transition-opacity duration-300 motion-reduce:transition-none ${style.classes} ${
-              isFuture ? 'opacity-30' : 'opacity-100'
-            } ${isActive ? 'ring-2 ring-violet-400' : ''}`}
-          >
-            <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="font-semibold uppercase tracking-wide">
-                {index + 1}. {style.label}
+          <li key={step.id} className="border-b border-line last:border-b-0">
+            <button
+              type="button"
+              ref={isSelected ? selectedRef : null}
+              onClick={() => onSelect(step)}
+              aria-current={isSelected ? 'step' : undefined}
+              className={`flex w-full items-center gap-3 border-l-2 px-3 py-2.5 text-left text-sm transition-colors hover:bg-subtle ${
+                isSelected ? 'border-fg bg-subtle' : 'border-transparent'
+              } ${isFuture ? 'opacity-50' : ''}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`size-2 shrink-0 rounded-full ${style.dot}`}
+              />
+              <span className="w-5 shrink-0 font-mono text-xs text-muted">
+                {index + 1}
               </span>
-              <span className="text-slate-400">
+              <span className="min-w-0 flex-1 truncate">
+                <span className="font-medium">{step.title}</span>
+                <span className="ml-2 text-xs text-muted">{style.label}</span>
+              </span>
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
                 {formatDuration(step.startMs)}
-                {step.durationMs > 0 && ` · ${formatDuration(step.durationMs)}`}
               </span>
-            </div>
-            <h3 className="mt-2 text-sm font-semibold text-slate-100">
-              {step.title}
-            </h3>
-            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-300">
-              {step.content}
-            </p>
+            </button>
           </li>
         )
       })}
