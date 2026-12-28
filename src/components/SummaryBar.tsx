@@ -14,20 +14,26 @@ export function SummaryBar({ summary }: Props) {
     },
     { label: 'Cost', value: formatCost(summary.costUsd) },
     { label: 'Tool calls', value: String(summary.toolCalls) },
-    { label: 'Errors', value: String(summary.errors) },
+    {
+      label: 'Errors',
+      value: String(summary.errors),
+      danger: summary.errors > 0,
+    },
   ]
 
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-5">
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-lg border border-slate-800 bg-slate-900 p-3"
+          className="bg-surface px-4 py-3 last:col-span-2 sm:last:col-span-1"
         >
-          <dt className="text-xs uppercase tracking-wide text-slate-400">
-            {item.label}
-          </dt>
-          <dd className="mt-1 text-sm font-semibold text-slate-100">
+          <dt className="text-xs text-muted">{item.label}</dt>
+          <dd
+            className={`mt-1 font-mono text-sm font-medium tabular-nums ${
+              item.danger ? 'text-red-400' : ''
+            }`}
+          >
             {item.value}
           </dd>
         </div>
