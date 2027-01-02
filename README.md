@@ -20,7 +20,7 @@ When an agent misbehaves, the hard part is understanding what actually happened:
 
 1. Open the [live demo](https://scrubtrace.vercel.app).
 2. Click **Load sample trace** (a flight search that times out and recovers) or **Load OpenTelemetry sample**, or drop your own `.json` trace.
-3. Press **Play**, change the speed, or drag the slider to scrub.
+3. Press **Play** (or **Space**), change the speed, click or drag on the timeline to scrub, and use the arrow keys to move between steps.
 
 ## Trace format
 
@@ -88,7 +88,9 @@ What to expect:
 - **Hand-written validator with precise errors.** `parseTrace` returns a typed result (`ok` or an error message with the path of the offending field), has no dependencies, and is covered by unit tests.
 - **Playback is a hook, not a library.** `usePlayback` drives the clock with `requestAnimationFrame` and keeps the time in a ref, so speed changes and seeking do not restart the loop.
 - **Logic lives in pure functions.** Summaries, formatting, active-step lookup and parsing are plain functions with tests. Components stay thin.
-- **Accessible controls.** The timeline is a native range input (keyboard friendly), the current step is marked with `aria-current`, and transitions respect `prefers-reduced-motion`.
+- **Swimlane timeline.** Each step is a bar placed by its real start time and duration, in lanes for the user, the model, tools and errors, with a playhead you can drag. A visually hidden range input keeps the timeline usable with a keyboard and screen readers.
+- **Keyboard first.** `Space` (or `K`) toggles playback, and the arrow keys (or `J` and `L`) move between steps. Shortcuts stay out of the way while a form control has focus.
+- **Light and dark themes.** Colors are CSS variables that follow the system theme, with an Auto, Light and Dark switcher that remembers your choice. Motion respects `prefers-reduced-motion`.
 
 ## Tech stack
 
@@ -118,7 +120,6 @@ Planned, not built yet:
 - Importers for message content stored in span attributes, and for common LLM SDK logs
 - Real traces from popular agent frameworks as test fixtures
 - Search and filter by step kind or tool name
-- Keyboard shortcuts for play, pause and step navigation
 - Shareable links to a moment in a run
 - End-to-end tests with Playwright
 
