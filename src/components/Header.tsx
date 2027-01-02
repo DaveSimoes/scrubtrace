@@ -1,3 +1,5 @@
+import { ThemeToggle } from './ThemeToggle'
+
 export function Header() {
   return (
     <header className="border-b border-line">
@@ -18,9 +20,9 @@ export function Header() {
           </svg>
           scrubtrace
         </a>
-        <nav className="flex items-center gap-5 text-sm text-muted">
+        <nav className="flex items-center gap-4 text-sm text-muted sm:gap-5">
           <a
-            className="transition-colors hover:text-fg"
+            className="hidden transition-colors hover:text-fg sm:inline"
             href="https://github.com/DaveSimoes/scrubtrace#trace-format"
             target="_blank"
             rel="noreferrer"
@@ -35,6 +37,7 @@ export function Header() {
           >
             GitHub
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

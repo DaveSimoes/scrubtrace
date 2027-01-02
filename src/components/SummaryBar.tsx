@@ -31,7 +31,7 @@ export function SummaryBar({ summary }: Props) {
           <dt className="text-xs text-muted">{item.label}</dt>
           <dd
             className={`mt-1 font-mono text-sm font-medium tabular-nums ${
-              item.danger ? 'text-red-400' : ''
+              item.danger ? 'text-danger' : ''
             }`}
           >
             {item.value}
